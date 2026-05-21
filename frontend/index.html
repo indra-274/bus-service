@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BusExpress - Premium Bus Travel Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #1a202c;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Moving Gradient Particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.2));
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rotating Radial Gradients */
+        .radial-gradient {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102,126,234,0.15) 0%, rgba(114,9,183,0.1) 50%, transparent 70%);
+            animation: rotateRadial 30s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes rotateRadial {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navigation Bar with Glassmorphism */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            will-change: transform;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Pulse animations on logos */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px rgba(102,126,234,0.5));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(102,126,234,0.5));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px rgba(102,126,234,0.8));
+            }
+        }
+
+        /* Shimmer effects on text */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Hero Section with Glassmorphism */
+        .hero {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating card animations */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotateRadial 20s linear infinite;
+        }
+
+        /* Fade-in scale effects */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Slide-in from different directions */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Stats Dashboard with Glassmorphism */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease-out both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; animation-name: slideInLeft; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; animation-name: slideInRight; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; animation-name: slideInLeft; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; animation-name: slideInRight; }
+
+        /* Hover effects with scale transforms */
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(102,126,234,0.5);
+        }
+
+        /* Ripple button animations */
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .stat-card:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(114,9,183,0.3));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Tabs with animated underline */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tab:hover::after {
+            width: 100%;
+        }
+
+        .tab.active::after {
+            width: 100%;
+        }
+
+        /* Search Box with Glassmorphism */
+        .search-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .search-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Results Section */
+        .results-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Floating card animations */
+        .route-card, .schedule-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: floatCard 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .route-card:nth-child(odd), .schedule-card:nth-child(odd) {
+            animation-delay: 0s;
+        }
+
+        .route-card:nth-child(even), .schedule-card:nth-child(even) {
+            animation-delay: 0.15s;
+        }
+
+        .route-card:hover, .schedule-card:hover {
+            transform: translateX(10px) translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Ripple button animations for all buttons */
+        .btn-search, .btn-book, .btn-login {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-search::before, .btn-book::before, .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-search:hover::before, .btn-book:hover::before, .btn-login:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-search:hover, .btn-book:hover, .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+
+        /* Bounce animations for seat selection */
+        .seat {
+            padding: 0.5rem;
+            text-align: center;
+            border: 2px solid rgba(102,126,234,0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: white;
+        }
+
+        .seat:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(114,9,183,0.1));
+        }
+
+        .seat.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            animation: bounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            60% { transform: scale(0.9); }
+        }
+
+        /* Loading spinner with gradient */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid #667eea;
+            border-right: 3px solid #764ba2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast notifications with slide effects */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            z-index: 1002;
+            backdrop-filter: blur(10px);
+            animation: slideInRight 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), fadeOut 0.3s ease 2.7s forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+                visibility: hidden;
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f56565, #e53e3e);
+        }
+
+        /* Smooth modal transitions */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            animation: slideInUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Input focus animations */
+        .form-group input, .form-group select {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.9);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            transform: scale(1.02);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+
+        /* CSS hardware acceleration */
+        .stat-card, .route-card, .schedule-card, .btn-search, .btn-book {
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        /* Smooth 60fps animations */
+        @media (prefers-reduced-motion: no-preference) {
+            .stat-card, .route-card, .schedule-card {
+                transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .search-form { grid-template-columns: 1fr !important; }
+            .btn-search { grid-column: span 1 !important; }
+            .stat-card { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Moving Gradient Particles -->
+    <div id="particles"></div>
+    <div class="radial-gradient"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                <span class="gradient-text">BusExpress</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showTab('search')" style="text-decoration: none; color: white;"><i class="fas fa-search"></i> Search</a>
+                <a href="#" onclick="showTab('bookings')" style="text-decoration: none; color: white;"><i class="fas fa-ticket-alt"></i> My Bookings</a>
+                <a href="#" onclick="showTab('tracking')" style="text-decoration: none; color: white;"><i class="fas fa-map-marker-alt"></i> Live Tracking</a>
+                <a href="#" class="btn-login" style="padding: 0.5rem 1.5rem;"><i class="fas fa-user"></i> Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 2rem; position: relative; z-index: 2;">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">Your Journey, Our Priority</h1>
+            <p style="font-size: 1.1rem; color: white; margin-bottom: 0;">Book bus tickets online with ease. Safe, comfortable, and affordable travel across the country.</p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard" id="statsDashboard">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bus"></i></div>
+                <div class="stat-info">
+                    <h3 style="color: white;">Total Buses</h3>
+                    <div class="stat-value gradient-text" style="font-size: 2rem; font-weight: bold;" id="totalBuses">-</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3 style="color: white;">Active Buses</h3>
+                    <div class="stat-value gradient-text" style="font-size: 2rem; font-weight: bold;" id="activeBuses">-</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-road"></i></div>
+                <div class="stat-info">
+                    <h3 style="color: white;">Total Routes</h3>
+                    <div class="stat-value gradient-text" style="font-size: 2rem; font-weight: bold;" id="totalRoutes">-</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3 style="color: white;">Today's Bookings</h3>
+                    <div class="stat-value gradient-text" style="font-size: 2rem; font-weight: bold;" id="todayBookings">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('search')">🚌 Search Routes</button>
+            <button class="tab" onclick="showTab('bookings')">🎫 My Bookings</button>
+            <button class="tab" onclick="showTab('tracking')">📍 Live Tracking</button>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="searchTab" class="results-section">
+            <div class="search-box" style="box-shadow: none; padding: 0; margin-bottom: 2rem;">
+                <h2 class="search-title gradient-text" style="margin-bottom: 1.5rem;">Find Your Perfect Ride</h2>
+                <div class="search-form" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem;">
+                    <div class="form-group">
+                        <label style="color: white;"><i class="fas fa-map-marker-alt"></i> From</label>
+                        <input type="text" id="origin" placeholder="Enter origin city" list="cities">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: white;"><i class="fas fa-map-marker-alt"></i> To</label>
+                        <input type="text" id="destination" placeholder="Enter destination city" list="cities">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: white;"><i class="fas fa-calendar"></i> Travel Date</label>
+                        <input type="date" id="travelDate">
+                    </div>
+                    <button class="btn-search" onclick="searchRoutes()" style="grid-column: span 3;">
+                        <i class="fas fa-search"></i> Search Buses
+                    </button>
+                </div>
+                <datalist id="cities">
+                    <option value="New York">
+                    <option value="Boston">
+                    <option value="Washington DC">
+                    <option value="Philadelphia">
+                    <option value="Chicago">
+                    <option value="Los Angeles">
+                </datalist>
+            </div>
+            <div id="searchResults">
+                <div class="loading" style="text-align: center; padding: 3rem;">
+                    <div class="spinner"></div>
+                    <p style="color: white;">Enter your journey details to find available buses</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div id="bookingsTab" class="results-section" style="display: none;">
+            <h2 class="search-title gradient-text">My Travel Bookings</h2>
+            <div id="bookingsList">
+                <div class="loading" style="text-align: center; padding: 3rem;">
+                    <div class="spinner"></div>
+                    <p style="color: white;">Loading your bookings...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Tab -->
+        <div id="trackingTab" class="results-section" style="display: none;">
+            <h2 class="search-title gradient-text">Live Bus Tracking</h2>
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="color: white;">Select Bus to Track</label>
+                <select id="busSelect" onchange="trackBus()" style="width: 100%; padding: 0.75rem; border-radius: 10px;">
+                    <option value="">Select a bus to track</option>
+                </select>
+            </div>
+            <div id="trackingInfo">
+                <div class="loading" style="text-align: center; padding: 3rem;">
+                    <div class="spinner"></div>
+                    <p style="color: white;">Select a bus to see real-time location</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 class="gradient-text">Book Your Tickets</h2>
+                <span class="close" onclick="closeModal()" style="font-size: 1.5rem; cursor: pointer; color: #718096;">&times;</span>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        let currentScheduleId = null;
+        let selectedSeats = [];
+
+        // Create moving particles
+        function createParticles() {
+            const particleContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 10 + 's';
+                particle.style.width = particle.style.height = (Math.random() * 4 + 2) + 'px';
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            loadDashboard();
+            loadBusesForTracking();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('travelDate').value = today;
+            
+            document.getElementById('origin').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchRoutes();
+            });
+            document.getElementById('destination').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchRoutes();
+            });
+        });
+
+        // Show tab
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const searchTab = document.getElementById('searchTab');
+            const bookingsTab = document.getElementById('bookingsTab');
+            const trackingTab = document.getElementById('trackingTab');
+            
+            if (tabName === 'search') {
+                searchTab.style.display = 'block';
+                bookingsTab.style.display = 'none';
+                trackingTab.style.display = 'none';
+            } else if (tabName === 'bookings') {
+                searchTab.style.display = 'none';
+                bookingsTab.style.display = 'block';
+                trackingTab.style.display = 'none';
+                loadBookings();
+            } else if (tabName === 'tracking') {
+                searchTab.style.display = 'none';
+                bookingsTab.style.display = 'none';
+                trackingTab.style.display = 'block';
+                loadBusesForTracking();
+            }
+        }
+
+        // Number counter with animation
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/dashboard/stats`);
+                if (response.ok) {
+                    const data = await response.json();
+                    animateNumber('totalBuses', data.total_buses);
+                    animateNumber('activeBuses', data.active_buses);
+                    animateNumber('totalRoutes', data.total_routes);
+                    animateNumber('todayBookings', data.today_bookings);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function animateNumber(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            let currentValue = 0;
+            const duration = 1000;
+            const stepTime = 20;
+            const steps = duration / stepTime;
+            const increment = targetValue / steps;
+            
+            const interval = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    element.textContent = targetValue;
+                    clearInterval(interval);
+                } else {
+                    element.textContent = Math.floor(currentValue);
+                }
+            }, stepTime);
+        }
+
+        // Search routes
+        async function searchRoutes() {
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const travelDate = document.getElementById('travelDate').value;
+            
+            if (!origin && !destination) {
+                showAlert('Please enter origin or destination', 'error');
+                return;
+            }
+            
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><div class="spinner"></div><p style="color: white;">Searching for buses...</p></div>';
+            
+            try {
+                let url = `${API_URL}/routes?`;
+                if (origin) url += `origin=${encodeURIComponent(origin)}&`;
+                if (destination) url += `destination=${encodeURIComponent(destination)}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (!data.routes || data.routes.length === 0) {
+                    resultsDiv.innerHTML = `<div class="loading" style="text-align: center; padding: 3rem;"><i class="fas fa-bus" style="font-size: 3rem; color: white;"></i><p style="margin-top: 1rem; color: white;">No routes found.</p></div>`;
+                    return;
+                }
+                
+                resultsDiv.innerHTML = '<h3 style="margin-bottom: 1rem; color: white;">✨ Available Routes</h3>';
+                for (const route of data.routes) {
+                    const routeCard = document.createElement('div');
+                    routeCard.className = 'route-card';
+                    routeCard.onclick = () => loadSchedules(route.id, travelDate);
+                    routeCard.innerHTML = `
+                        <div class="route-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div class="route-title" style="font-size: 1.2rem; font-weight: 600;"><i class="fas fa-bus"></i> ${route.origin} → ${route.destination}</div>
+                            <div class="route-badge" style="background: linear-gradient(135deg, #48bb78, #38a169); color: white; padding: 0.25rem 0.75rem; border-radius: 20px;">Route #${route.route_number}</div>
+                        </div>
+                        <div class="route-details" style="display: flex; gap: 2rem; color: #4a5568;">
+                            <span><i class="fas fa-road"></i> ${route.distance_km} km</span>
+                            <span><i class="fas fa-clock"></i> ~${Math.round(route.distance_km / 60)} hours</span>
+                            <span><i class="fas fa-tag"></i> Starting from $${route.base_fare}</span>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(routeCard);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><p style="color: white;">Error loading routes.</p></div>';
+            }
+        }
+
+        // Load schedules
+        async function loadSchedules(routeId, date) {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><div class="spinner"></div><p style="color: white;">Loading schedules...</p></div>';
+            
+            try {
+                let url = `${API_URL}/schedules/${routeId}`;
+                if (date) url += `?date=${date}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (!data.schedules || data.schedules.length === 0) {
+                    resultsDiv.innerHTML = `<div class="loading" style="text-align: center; padding: 3rem;"><i class="fas fa-calendar-times" style="font-size: 3rem; color: white;"></i><p style="margin-top: 1rem; color: white;">No schedules available.</p></div>`;
+                    return;
+                }
+                
+                resultsDiv.innerHTML = '<h3 style="margin-bottom: 1rem; color: white;">🚍 Available Bus Services</h3>';
+                for (const schedule of data.schedules) {
+                    const departureDate = new Date(schedule.departure_time);
+                    const arrivalDate = new Date(schedule.arrival_time);
+                    
+                    const scheduleCard = document.createElement('div');
+                    scheduleCard.className = 'schedule-card';
+                    scheduleCard.innerHTML = `
+                        <div class="schedule-time" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 1.3rem; font-weight: bold;">${formatTime(departureDate)}</div>
+                                <div style="font-size: 0.85rem;">${formatDate(departureDate)}</div>
+                            </div>
+                            <div style="flex: 2; text-align: center;"><i class="fas fa-arrow-right"></i></div>
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 1.3rem; font-weight: bold;">${formatTime(arrivalDate)}</div>
+                                <div style="font-size: 0.85rem;">${formatDate(arrivalDate)}</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                            <div>
+                                <div class="price" style="font-size: 1.5rem; font-weight: bold; color: #667eea;">$${schedule.fare}</div>
+                                <div style="color: #48bb78;"><i class="fas fa-chair"></i> ${schedule.available_seats} seats left</div>
+                            </div>
+                            <button class="btn-book" onclick="event.stopPropagation(); openBookingModal(${schedule.id}, ${schedule.fare}, ${schedule.available_seats})">
+                                <i class="fas fa-ticket-alt"></i> Book Now
+                            </button>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(scheduleCard);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><p style="color: white;">Error loading schedules.</p></div>';
+            }
+        }
+
+        // Open booking modal with bounce seat selection
+        function openBookingModal(scheduleId, fare, availableSeats) {
+            currentScheduleId = scheduleId;
+            selectedSeats = [];
+            
+            const modalContent = document.getElementById('modalContent');
+            const maxSeats = Math.min(availableSeats, 8);
+            
+            modalContent.innerHTML = `
+                <p><strong>Fare per seat:</strong> $${fare}</p>
+                <p><strong>Available seats:</strong> ${availableSeats}</p>
+                <label>Select Seats (Max ${maxSeats}):</label>
+                <div class="seat-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1.5rem 0;" id="seatGrid"></div>
+                <div style="margin-top: 1rem;">
+                    <p><strong>Selected Seats:</strong> <span id="selectedSeatsDisplay">None</span></p>
+                    <p><strong>Total Fare:</strong> $<span id="totalFare">0</span></p>
+                </div>
+                <button class="btn-book" onclick="confirmBooking()" style="width: 100%; margin-top: 1rem;">Confirm Booking</button>
+            `;
+            
+            const seatGrid = document.getElementById('seatGrid');
+            for (let i = 1; i <= maxSeats; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                seat.textContent = i;
+                seat.onclick = () => toggleSeat(i, fare);
+                seatGrid.appendChild(seat);
+            }
+            
+            document.getElementById('bookingModal').style.display = 'block';
+        }
+
+        // Toggle seat with bounce
+        function toggleSeat(seatNumber, fare) {
+            const seatElement = event.target;
+            const index = selectedSeats.indexOf(seatNumber);
+            
+            if (index > -1) {
+                selectedSeats.splice(index, 1);
+                seatElement.classList.remove('selected');
+            } else {
+                if (selectedSeats.length >= 8) {
+                    showAlert('Maximum 8 seats per booking', 'error');
+                    return;
+                }
+                selectedSeats.push(seatNumber);
+                seatElement.classList.add('selected');
+            }
+            
+            const display = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            document.getElementById('selectedSeatsDisplay').textContent = display;
+            document.getElementById('totalFare').textContent = selectedSeats.length * fare;
+        }
+
+        // Confirm booking
+        async function confirmBooking() {
+            if (selectedSeats.length === 0) {
+                showAlert('Please select at least one seat', 'error');
+                return;
+            }
+            
+            const bookingData = {
+                user_id: 1,
+                schedule_id: currentScheduleId,
+                seat_numbers: selectedSeats.map(s => s.toString())
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert(`✅ Booking confirmed! Reference: ${data.booking_reference}`, 'success');
+                    localStorage.setItem('lastBooking', data.booking_reference);
+                    closeModal();
+                    loadDashboard();
+                    searchRoutes();
+                } else {
+                    showAlert(data.detail || 'Booking failed', 'error');
+                }
+            } catch (error) {
+                showAlert('Error processing booking', 'error');
+            }
+        }
+
+        // Load bookings
+        async function loadBookings() {
+            const bookingsDiv = document.getElementById('bookingsList');
+            const sampleRef = localStorage.getItem('lastBooking');
+            if (sampleRef) {
+                try {
+                    const response = await fetch(`${API_URL}/bookings/${sampleRef}`);
+                    if (response.ok) {
+                        const booking = await response.json();
+                        bookingsDiv.innerHTML = `<div class="schedule-card"><h3>🎫 Booking: ${booking.booking_reference}</h3><p>Status: ${booking.status}</p><p>Total: $${booking.total_fare}</p><p>Seats: ${booking.seat_numbers.join(', ')}</p></div>`;
+                        return;
+                    }
+                } catch (error) {}
+            }
+            bookingsDiv.innerHTML = `<div class="loading" style="text-align: center; padding: 3rem;"><i class="fas fa-ticket-alt" style="font-size: 3rem; color: white;"></i><p style="margin-top: 1rem; color: white;">No bookings found.</p></div>`;
+        }
+
+        // Load buses for tracking
+        async function loadBusesForTracking() {
+            try {
+                const response = await fetch(`${API_URL}/buses`);
+                const data = await response.json();
+                const busSelect = document.getElementById('busSelect');
+                busSelect.innerHTML = '<option value="">Select a bus to track</option>';
+                if (data.buses) {
+                    data.buses.forEach(bus => {
+                        const option = document.createElement('option');
+                        option.value = bus.id;
+                        option.textContent = `${bus.bus_number} - ${bus.model}`;
+                        busSelect.appendChild(option);
+                    });
+                }
+            } catch (error) {}
+        }
+
+        // Track bus
+        async function trackBus() {
+            const busId = document.getElementById('busSelect').value;
+            const trackingDiv = document.getElementById('trackingInfo');
+            if (!busId) return;
+            
+            trackingDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><div class="spinner"></div><p style="color: white;">Fetching location...</p></div>';
+            
+            try {
+                const response = await fetch(`${API_URL}/tracking/location/${busId}`);
+                const data = await response.json();
+                if (data.lat && data.lng) {
+                    trackingDiv.innerHTML = `<div class="schedule-card"><h3><i class="fas fa-map-marker-alt"></i> Real-time Location</h3><p>Latitude: ${data.lat}</p><p>Longitude: ${data.lng}</p><p>Last Update: ${new Date(data.timestamp).toLocaleString()}</p><div style="background: linear-gradient(135deg, #667eea20, #764ba220); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-map" style="font-size: 3rem; color: #667eea;"></i><p style="margin-left: 1rem;">📍 Bus on route</p></div></div>`;
+                } else {
+                    trackingDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><p style="color: white;">No location data</p></div>';
+                }
+            } catch (error) {
+                trackingDiv.innerHTML = '<div class="loading" style="text-align: center; padding: 3rem;"><p style="color: white;">Error fetching location</p></div>';
+            }
+        }
+
+        // Helper functions
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+        
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+        
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('bookingModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
